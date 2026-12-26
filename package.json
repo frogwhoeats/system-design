@@ -1,0 +1,39 @@
+{
+  "name": "system-design",
+  "version": "0.0.1",
+  "description": "open-source system-design learning platform",
+  "keywords": [
+    "system-design",
+    "open-source",
+    "open-learning"
+  ],
+  "homepage": "https://github.com/frogwhoeats/system-design#readme",
+  "bugs": {
+    "url": "https://github.com/frogwhoeats/system-design/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/frogwhoeats/system-design.git"
+  },
+  "license": "MIT",
+  "author": "@frogwhoeats",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build" : "next build",
+    "start" : "next start"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}
