@@ -1,0 +1,9 @@
+{
+  "title": "Part 4 · Blueprints",
+  "pages": [
+    "01-rate-limiter",
+    "02-url-shortener",
+    "03-chat-system",
+    "04-news-feed-and-notifications"
+  ]
+}

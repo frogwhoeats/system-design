@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Colors from design.md */
+  --color-primary: #ff385c;
+  --color-primary-active: #e00b41;
+  --color-primary-disabled: #ffd1da;
+  --color-error: #c13515;
+  --color-error-hover: #b32505;
+  --color-luxe: #460479;
+  --color-plus: #92174d;
+
+  --color-ink: #222222;
+  --color-body: #3f3f3f;
+  --color-muted: #6a6a6a;
+  --color-muted-soft: #929292;
+  --color-hairline: #dddddd;
+  --color-hairline-soft: #ebebeb;
+  --color-border-strong: #c1c1c1;
+
+  --color-canvas: #ffffff;
+  --color-surface-soft: #f7f7f7;
+  --color-surface-card: #ffffff;
+  --color-surface-strong: #f2f2f2;
+  --color-legal-link: #428bff;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Single elevation shadow tier from design.md */
+  --shadow-float: 0 0 0 1px rgba(0, 0, 0, 0.02), 0 2px 6px 0 rgba(0, 0, 0, 0.04), 0 4px 8px 0 rgba(0, 0, 0, 0.1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: #ffffff;
+  color: #222222;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #ffffff;
+  color: #222222;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.shadow-design {
+  box-shadow:
+    rgba(0, 0, 0, 0.02) 0 0 0 1px,
+    rgba(0, 0, 0, 0.04) 0 2px 6px 0,
+    rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+}
+
+.shadow-design-hover {
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.shadow-design-hover:hover {
+  box-shadow:
+    rgba(0, 0, 0, 0.02) 0 0 0 1px,
+    rgba(0, 0, 0, 0.04) 0 2px 6px 0,
+    rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.focus-ink:focus-visible {
+  outline: 2px solid #222222;
+  outline-offset: 2px;
+}
+
+.course-prose {
+  color: #3f3f3f;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.course-prose > *:first-child {
+  margin-top: 0;
+}
+
+.course-prose h2 {
+  color: #222222;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin-top: 40px;
+  margin-bottom: 14px;
+  padding-top: 24px;
+  border-top: 1px solid #ebebeb;
+  scroll-margin-top: 104px;
+}
+
+.course-prose h3 {
+  color: #222222;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-top: 28px;
+  margin-bottom: 10px;
+  scroll-margin-top: 104px;
+}
+
+.course-prose p {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.course-prose strong {
+  color: #222222;
+  font-weight: 600;
+}
+
+.course-prose a {
+  color: #222222;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #dddddd;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.course-prose a:hover {
+  color: #ff385c;
+  text-decoration-color: #ff385c;
+}
+
+.course-prose ul,
+.course-prose ol {
+  margin: 0 0 18px 0;
+  padding-left: 22px;
+}
+
+.course-prose ul {
+  list-style-type: disc;
+}
+
+.course-prose ol {
+  list-style-type: decimal;
+}
+
+.course-prose li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.course-prose li::marker {
+  color: #929292;
+  font-weight: 500;
+}
+
+.course-prose blockquote {
+  margin: 24px 0;
+  padding: 18px 22px;
+  background-color: #f7f7f7;
+  border: 1px solid #ebebeb;
+  border-left: 3px solid #ff385c;
+  border-radius: 14px;
+  color: #222222;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.course-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.course-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: #f7f7f7;
+  color: #222222;
+  border: 1px solid #ebebeb;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-weight: 500;
+}
+
+.course-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.course-prose thead th {
+  background-color: #f7f7f7;
+  color: #222222;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #dddddd;
+  white-space: nowrap;
+}
+
+.course-prose tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #ebebeb;
+  color: #3f3f3f;
+  vertical-align: top;
+}
+
+.course-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.course-prose hr {
+  border: 0;
+  border-top: 1px solid #ebebeb;
+  margin: 32px 0;
+}
+
+.course-code pre {
+  margin: 0 !important;
+  padding: 18px 20px !important;
+  background: transparent !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+  overflow-x: auto;
+  color: #222222;
+}
+
+.course-code pre code {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+.course-code pre span {
+  color: var(--shiki-light, #222222);
+}
