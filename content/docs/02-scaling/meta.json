@@ -1,0 +1,8 @@
+{
+  "title": "Part 2 · Scaling & Traffic",
+  "pages": [
+    "01-load-balancing-and-api-gateway",
+    "02-consistent-hashing",
+    "03-caching-and-cdn"
+  ]
+}

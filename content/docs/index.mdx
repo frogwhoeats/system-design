@@ -1,12 +1,68 @@
 ---
-title: Hello World
-description: Your first document
+title: "Course Overview"
+description: "A structured, visual guide to designing reliable, scalable distributed systems — written in pure Markdown with worked math, failure modes, and interactive diagrams."
+chapter: "00"
+part: "Start Here"
+track: "curriculum"
+category: "Fundamentals"
+level: "Beginner"
+readTime: "8 min"
+diagram: "course-roadmap"
+badge: "Start here"
+popular: true
+order: 0
 ---
 
-Welcome to the docs! You can edit this page in `content/docs/index.mdx`.
+Welcome to **system-design** — an open-source course that takes you from a single server answering one HTTP request to resilient, globally distributed architectures handling millions of requests per second.
 
-## Heading
+Every chapter pairs concise theory with **worked capacity math**, **architecture diagrams**, **concrete production trade-offs**, **failure modes**, and **self-check review questions**. All lessons live as plain Markdown files under `content/docs/`, so you can read them on this site, browse them directly on GitHub, or fork the repo to contribute new chapters.
 
-<Cards>
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
-</Cards>
+## How This Course Is Organized
+
+The curriculum builds in four layered stages, plus a quick-reference desk you can keep open while writing RFCs, reviewing architecture docs, or practicing interviews.
+
+| Part | Focus | Chapters | Outcome |
+| --- | --- | --- | --- |
+| **Part 1 — Foundations** | Networking, DNS, TLS, HTTP/3, estimation math, 4-step framework | Chapters 01–03 | Frame any ambiguous system cleanly and compute grounded numbers |
+| **Part 2 — Scaling & Traffic** | L4/L7 balancing, API gateways, consistent hashing, caching, CDNs | Chapters 04–06 | Scale stateless tiers globally while shielding origin databases |
+| **Part 3 — Data & Messaging** | Storage engines, replication, sharding, CAP/PACELC, Kafka, outbox | Chapters 07–09 | Keep state durable, fast, consistent, and cleanly decoupled |
+| **Part 4 — Blueprints** | End-to-end production designs of real high-scale systems | Chapters 10–13 | Apply every building block to concrete case studies with code & schemas |
+| **Reference Desk** | Latency numbers, throughput ceilings, trade-off decision matrix | Guides R1–R2 | Fast lookups before interviews and architecture reviews |
+
+```text title="diagram:course-roadmap"
+  [Part 1: Foundations] ──▶ [Part 2: Scaling & Traffic] ──▶ [Part 3: Data & Messaging] ──▶ [Part 4: Blueprints]
+   Networking & HTTP         Load Balancing                  SQL vs NoSQL                   Rate Limiter
+   Estimation Math           Consistent Hashing              Replication & Sharding         URL Shortener
+   4-Step Framework          Caching & CDN                   Message Queues & Kafka         Chat & News Feed
+```
+
+## Five Principles Behind Great System Design
+
+Designing large-scale software is rarely about memorizing a single magic box diagram. Across nearly every real production system, five habits separate brittle prototypes from calm, reliable infrastructure:
+
+1. **Start simple, evolve on evidence.** A single well-indexed PostgreSQL instance and two stateless API containers handle thousands of requests per second. Add Redis, shards, Kafka, and microservices only when a measurable bottleneck demands them.
+2. **Design around access patterns, not abstract elegance.** The fastest database in the world is slow if you store data in a shape that fights your hottest query.
+3. **Assume everything fails eventually.** Networks drop packets, disks corrupt blocks, clocks drift, third-party APIs hang, and regions lose power. Bound every timeout, retry with jitter, and plan graceful degradation.
+4. **Separate the hot path from the cold path.** Keep user-facing latency tight by pushing analytics, emails, transcoding, search indexing, and blob uploads off the synchronous request path.
+5. **Quantify every decision.** *"It feels slow"* is vague; *"p99 read latency jumps from 40 ms to 420 ms once concurrency passes 800 RPS because of lock contention"* immediately tells you what to fix.
+
+> **Key mental model:** Every system design choice moves pain around — it removes one bottleneck (latency, throughput, blast radius, or cost) while introducing another (complexity, staleness, operational burden, or coordination overhead). Your job is picking the trade-off that hurts the least for *your* exact constraints.
+
+## Glossary of Core Terms You Will See Everywhere
+
+| Term | Plain-English Meaning |
+| --- | --- |
+| **Throughput (QPS / RPS)** | Requests or operations completed per second across the system |
+| **Latency (p50 / p95 / p99)** | Time a single request takes — **p99** is the latency experienced by the slowest 1% of requests |
+| **Availability** | Percentage of time a system successfully serves valid requests without downtime |
+| **Durability** | Guarantee that committed data is never silently lost even if hardware dies |
+| **Consistency** | Whether every client reads the same latest state immediately after a write completes |
+| **Idempotency** | Property where repeating the exact same request produces the same state as running it once |
+| **Backpressure** | Signaling upstream callers to slow down when downstream capacity saturates |
+
+## Suggested Study Path
+
+1. **First pass (Foundations → Scaling):** Read Chapters 01–06 in order. Redo every back-of-the-envelope calculation on scratch paper before checking the result.
+2. **Core depth (Data & Messaging):** Spend extra time on Chapters 07–09 — storage engines, replication lag, sharding skew, and dual-write bugs explain the majority of real production incidents.
+3. **Hands-on blueprints:** Open Chapters 10–13, pause after reading Section 1 (Requirements), sketch your own architecture for 15 minutes, then compare your choices and failure handling with the reference design.
+4. **Track your progress:** Bookmark difficult chapters with the heart icon and mark chapters complete as you finish them — progress persists automatically in your browser.

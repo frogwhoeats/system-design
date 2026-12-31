@@ -1,0 +1,11 @@
+{
+  "title": "System Design Course",
+  "pages": [
+    "index",
+    "01-foundations",
+    "02-scaling",
+    "03-data-and-messaging",
+    "04-case-studies",
+    "05-reference"
+  ]
+}
